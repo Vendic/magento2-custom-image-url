@@ -48,6 +48,8 @@ Example Docker config to proxy with S3 + Signature
 
 See https://docs.imgproxy.net/ for more options.
 
+`Helper\Data::getImgProxyUrl()` takes `width` and `height`, and optionally `resize` (a resizing type such as `fill`, which crops to the box instead of the configured type) and `gravity` (such as `fp:0.72:0.5`, a focus point that decides which part `fill` keeps). Without them the URL is unchanged.
+
 See imgproxy-nginx-cached.conf for an example nginx proxy config with caching enabled.
 
 ## Todo / future ideas

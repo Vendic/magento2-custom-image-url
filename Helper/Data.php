@@ -96,13 +96,17 @@ class Data extends AbstractHelper
 
     /**
      * Based on https://github.com/imgproxy/imgproxy/blob/master/examples/signature.php
+     *
+     * $params: width, height, and optionally resize (a resizing type such as "fill", instead of the configured
+     * one) and gravity (such as "fp:0.72:0.5", a focus point for the part of the image "fill" keeps).
+     *
      * @param string $imageUrl
      * @param array $params
      * @return string
      */
     public function getImgProxyUrl(string $imageUrl, array $params)
     {
-        $resize = $this->customConfig->getImgproxyResize();
+        $resize = $params['resize'] ?? $this->customConfig->getImgproxyResize();
         $width = $params['width'] ?? 0;
         $height = $params['height'] ?? 0;
 
@@ -145,7 +149,8 @@ class Data extends AbstractHelper
         }
 
         $encodedUrl = rtrim(strtr(base64_encode($sourceUrl), '+/', '-_'), '=');
-        $path = "/resize:{$resize}:$width:$height/{$encodedUrl}.{$extension}";
+        $gravity = isset($params['gravity']) ? "/gravity:{$params['gravity']}" : '';
+        $path = "/resize:{$resize}:$width:$height{$gravity}/{$encodedUrl}.{$extension}";
 
         // Append the original filename as an extra path segment for SEO.
         if ($this->customConfig->isImgproxyIncludeFilenameEnabled()) {
